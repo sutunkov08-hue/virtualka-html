@@ -6,15 +6,16 @@
 
 ## Запуск
 
-Файлы статические, нужен любой веб-сервер (модульный JS + WASM не работают с `file://`):
+Сайт лежит в папке `html/`. Файлы статические, нужен любой веб-сервер (модульный JS + WASM не работают с `file://`):
 
 ```bash
-cd webpc
+cd html
 python3 -m http.server 8000
 # открыть http://localhost:8000
 ```
 
-Или просто задеплоить папку на GitHub Pages / Netlify / Vercel / Cloudflare Pages.
+Или задеплоить на GitHub Pages / Netlify / Vercel / Cloudflare Pages: корневой `index.html` автоматически
+перенаправляет в `html/`.
 
 ## Возможности
 
@@ -71,10 +72,11 @@ mount -t 9p -o trans=virtio,version=9p2000.L host9p /mnt/host
 ## Структура
 
 ```
-webpc/
-├── index.html        # разметка: каталог, настройки, экран, панель файлов
-├── css/style.css     # тёмная тема
+index.html           # редирект в html/
+html/
+├── index.html       # разметка: каталог, настройки, экран, панель файлов
+├── css/style.css    # тёмная тема
 └── js/
-    ├── catalog.js    # каталог ОС (названия, образы, подсказки)
-    └── app.js        # запуск v86, UI-логика, IndexedDB, 9p, снапшоты
+    ├── catalog.js   # каталог ОС (названия, образы, подсказки)
+    └── app.js       # запуск v86, UI-логика, IndexedDB, 9p, снапшоты
 ```
